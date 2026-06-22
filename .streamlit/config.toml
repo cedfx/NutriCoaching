@@ -1,0 +1,8 @@
+[server]
+port = 8501
+headless = true
+# Indique à Streamlit de répondre sur ce sous-dossier
+baseUrlPath = "nutricoach" 
+# Sécurité : permet d'accepter les requêtes venant de votre domaine DDNS
+enableCORS = false
+enableXsrfProtection = false

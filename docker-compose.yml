@@ -1,0 +1,29 @@
+#version: '3.8'
+
+services:
+  web-app:
+    build: .
+    container_name: nutri_coaching_app
+    ports:
+      - "8501:8501"
+    env_file:
+      - .env
+    volumes:
+      # Synchronisation du code source en temps réel
+      - ./src:/app/src
+      # Persistance de la base SQLite
+      - local_sqlite_storage:/app/data
+    environment:
+      - PYTHONUNBUFFERED=1
+    # Surcharge de la commande pour forcer la configuration du Reverse Proxy et du sous-dossier
+    command: >
+      streamlit run src/app.py 
+      --server.port=8501 
+      --server.address=0.0.0.0 
+      --server.baseUrlPath=nutricoach 
+      --server.enableCORS=false 
+      --server.enableXsrfProtection=false
+    restart: unless-stopped
+
+volumes:
+  local_sqlite_storage:
